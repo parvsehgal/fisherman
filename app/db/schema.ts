@@ -19,7 +19,7 @@ export const webhooksTable = pgTable("webhooks", {
   webhookUrl: text().notNull().unique(),
   enabled: boolean().notNull().default(true),
   eventsSubscribed: uuid().array().notNull().default([]), //this will have event Ids //need id check in API itself
-  secrect: uuid().notNull().defaultRandom(),
+  secrect: uuid().notNull().defaultRandom(), //this is will be used to sign deliveries
   description: text(),
   createdAt: timestamp().notNull().defaultNow(),
 });

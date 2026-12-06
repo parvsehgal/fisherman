@@ -62,15 +62,12 @@ router.beforeEach(async (to) => {
   if (to.meta.requireLogin || to.meta.guestOnly) {
     auth.client = await fetchClient()
   }
-
   if (to.meta.requireLogin && !auth.client) {
     return { name: 'login', query: { redirect: to.fullPath } }
   }
-
   if (to.meta.guestOnly && auth.client) {
     return { name: 'dashboard' }
   }
-
   return true
 })
 
